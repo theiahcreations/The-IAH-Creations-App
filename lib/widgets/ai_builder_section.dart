@@ -230,7 +230,6 @@ class _AIBuilderSectionState extends State<AIBuilderSection> {
 
     setState(() => _isGenerating = true);
 
-    // Simulate AI generation
     Future.delayed(const Duration(seconds: 3), () {
       setState(() => _isGenerating = false);
       ScaffoldMessenger.of(context).showSnackBar(

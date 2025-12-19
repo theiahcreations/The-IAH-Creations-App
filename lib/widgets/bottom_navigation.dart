@@ -50,9 +50,9 @@ class CustomBottomNavigation extends StatelessWidget {
             label: 'Pricing',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline),
-            activeIcon: Icon(Icons.person),
-            label: 'Profile',
+            icon: Icon(Icons.link_outlined),
+            activeIcon: Icon(Icons.link),
+            label: 'Links',
           ),
         ],
       ),
