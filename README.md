@@ -1,37 +1,52 @@
 # The IAH Creations App (v5.0.0)
 
-converted from HTML/JS to **Flutter** for Native Performance and Google Play Store deployment.
+🚀 **Commercial-Ready AI Web Development Platform**
 
-## Features
+This Flutter application is configured for **Automated Deployment** to the Google Play Store via GitHub Actions.
 
-- **Gemini 2.0 AI**: Smart coding assistant and chatbot.
-- **Firebase Backend**: Secure auth and database.
-- **Voice Engine**: Speech-to-Text and TTS.
-- **Template Marketplace**: Buy/Sell templates.
-- **Automated Deployment**: GitHub Actions directly to Google Play Store.
+## 📱 Features
 
-## Project Structure
+- **AI-Powered Builder**: Prompt-to-App generation with Freemium model.
+- **Multi-Database**: Firebase, Cloud SQL support (extensible).
+- **Compliance**: Built-in Privacy Policy & Terms of Service screens.
+- **Payments**: Integrated UPI/Crypto QR Code & Payment Gate.
+- **Resources**: Direct access to Brochures, Order Forms, and Linktree.
 
-```
-lib/
-├── models/         # Data models
-├── screens/        # UI Screens
-├── services/       # AI, Firebase, Voice services
-├── utils/          # Constants and Themes
-├── widgets/        # Reusable UI components
-└── main.dart       # Entry point
-```
+## 🛠 Setup & Run
 
-## Setup
+1.  **Dependencies**: `flutter pub get`
+2.  **Run**: `flutter run`
+3.  **Generate Icons**: `flutter pub run flutter_launcher_icons` (Replace `assets/upi_qr.jpg` with your logo if needed).
 
-1. **API Keys**: Add your Gemini API Key in `lib/services/ai_service.dart` (or use `.env`).
-2. **Firebase**: download `google-services.json` to `android/app/`.
-3. **Run**: `flutter run`
+## 🚀 Play Store Deployment (Automated)
 
-## Deployment
+To enable the **One-Click Deploy** from GitHub:
 
-Automated via GitHub Actions.
+1.  **Google Play Console**:
 
-1. Add `PLAY_STORE_UPLOAD_KEY` (Base64) to GitHub Secrets.
-2. Add `GOOGLE_SERVICES_JSON` (Base64) to GitHub Secrets.
-3. Push to `main` branch.
+    - Create your app.
+    - Create a Service Account with "Editor" permissions in Google Cloud Console.
+    - Download the JSON key.
+
+2.  **Signing Keys**:
+
+    - Generate an Upload Keystore `.jks`.
+    - Base64 encode it: `base64 -w 0 upload-keystore.jks`
+
+3.  **GitHub Secrets**:
+    Go to `Settings -> Secrets -> Actions` and add:
+
+    - `PLAY_STORE_UPLOAD_KEY`: Base64 encoded `.jks` file.
+    - `PLAY_STORE_SERVICE_ACCOUNT_JSON`: Content of your Google Cloud JSON key.
+    - `GOOGLE_SERVICES_JSON`: Base64 encoded `google-services.json`.
+
+4.  **Deploy**:
+    - Push to `main` branch: Triggers a release to the **Internal Test Track** (or configure to Production).
+
+## 📄 Legal & Policies
+
+- **Privacy Policy**: Accessible in-app. Compliant with IT Act 2000.
+- **Terms**: Accessible in-app.
+- **Permissions**: configured for Internet and Audio (Voice AI).
+
+© 2025 The IAH Creations. All rights reserved.
