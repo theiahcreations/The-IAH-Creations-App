@@ -15,7 +15,10 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           children: [
             _buildHereSection(context),
+            _buildQuickLinks(context),
             _buildFeaturesGrid(context),
+            _buildLinktreeSection(context),
+            _buildPaymentSection(context),
             _buildFooter(context),
           ],
         ),
@@ -95,8 +98,10 @@ class HomeScreen extends StatelessWidget {
             style: TextStyle(color: Colors.grey[400], fontSize: 16),
           ),
           SizedBox(height: 40),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            spacing: 16,
+            runSpacing: 16,
+            alignment: WrapAlignment.center,
             children: [
               ElevatedButton(
                 onPressed: () {},
@@ -107,7 +112,6 @@ class HomeScreen extends StatelessWidget {
                 ),
                 child: Text('Explore Features', style: TextStyle(color: Colors.white)),
               ),
-              SizedBox(width: 16),
               OutlinedButton(
                 onPressed: () async {
                   if (await canLaunchUrl(Uri.parse(AppConstants.businessCardUrl))) {
@@ -122,6 +126,131 @@ class HomeScreen extends StatelessWidget {
                 child: Text('Virtual Business Card', style: TextStyle(color: Colors.white)),
               ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuickLinks(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Expanded(
+            child: HolographicCard(
+              onTap: () => launchUrl(Uri.parse(AppConstants.brochureUrl)),
+              child: Column(
+                children: [
+                  Icon(FontAwesomeIcons.filePdf, color: Colors.orange, size: 30),
+                  SizedBox(height: 8),
+                  Text('Download Brochure', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                ],
+              ),
+            ),
+          ),
+          SizedBox(width: 12),
+          Expanded(
+            child: HolographicCard(
+              onTap: () => launchUrl(Uri.parse(AppConstants.orderFormUrl)),
+              child: Column(
+                children: [
+                  Icon(FontAwesomeIcons.clipboardCheck, color: Colors.green, size: 30),
+                  SizedBox(height: 8),
+                  Text('Order Project', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLinktreeSection(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(20.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Connect With Us', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+          SizedBox(height: 20),
+          HolographicCard(
+            child: ListView.separated(
+              physics: NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              itemCount: AppConstants.socialLinks.length > 5 ? 5 : AppConstants.socialLinks.length, // Show top 5
+              separatorBuilder: (c, i) => Divider(color: Colors.grey[800]),
+              itemBuilder: (context, index) {
+                final link = AppConstants.socialLinks[index];
+                return ListTile(
+                  leading: Icon(FontAwesomeIcons.link, color: Colors.blue),
+                  title: Text(link['title']!, style: TextStyle(color: Colors.white)),
+                  trailing: Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 16),
+                  onTap: () => launchUrl(Uri.parse(link['url']!)),
+                );
+              },
+            ),
+          ),
+          SizedBox(height: 12),
+          Center(
+             child: TextButton(
+               onPressed: () => launchUrl(Uri.parse(AppConstants.linkTreeUrl)),
+               child: Text('View All Links', style: TextStyle(color: AppConstants.accentColor)),
+             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPaymentSection(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(20.0),
+      child: Column(
+        children: [
+          Text('Secure Payment', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+          SizedBox(height: 20),
+          HolographicCard(
+            child: Column(
+              children: [
+                Container(
+                  padding: EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Image.asset(
+                    AppConstants.upiQrAsset, 
+                    width: 200, 
+                    height: 200,
+                  ),
+                ),
+                SizedBox(height: 16),
+                Text(
+                  AppConstants.upiId,
+                  style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  'Scan to Pay via UPI / Crypto / Any Currency',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.grey[400], fontSize: 12),
+                ),
+                 SizedBox(height: 12),
+                 Row(
+                   mainAxisAlignment: MainAxisAlignment.center,
+                   children: [
+                     Icon(FontAwesomeIcons.bitcoin, color: Colors.orange),
+                     SizedBox(width: 8),
+                     Icon(FontAwesomeIcons.ccVisa, color: Colors.blue),
+                     SizedBox(width: 8),
+                     Icon(FontAwesomeIcons.ccMastercard, color: Colors.red),
+                   ],
+                 )
+              ],
+            ),
           ),
         ],
       ),
