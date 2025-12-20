@@ -5,6 +5,8 @@ import '../services/ai_service.dart';
 import '../widgets/holographic_card.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'legal_screen.dart';
+import 'builder_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   @override
@@ -37,16 +39,21 @@ class HomeScreen extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(20, 80, 20, 60),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Color(0xFF1E1B4B).withOpacity(0.8),
-            AppConstants.backgroundColor,
-          ],
-        ),
-      ),
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage('assets/hero_promo.jpg'),
+                fit: BoxFit.cover,
+                opacity: 0.2, // Darken background image
+              ),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xFF1E1B4B).withOpacity(0.9), // Higher opacity to blend
+                  AppConstants.backgroundColor,
+                ],
+              ),
+            ),
       child: Column(
         children: [
           Container(
@@ -104,13 +111,15 @@ class HomeScreen extends StatelessWidget {
             alignment: WrapAlignment.center,
             children: [
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                   Navigator.push(context, MaterialPageRoute(builder: (_) => BuilderScreen()));
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppConstants.primaryColor,
                   padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
-                child: Text('Explore Features', style: TextStyle(color: Colors.white)),
+                child: Text('Create App with AI', style: TextStyle(color: Colors.white)),
               ),
               OutlinedButton(
                 onPressed: () async {
@@ -317,6 +326,21 @@ class HomeScreen extends StatelessWidget {
         children: [
           Divider(color: Colors.grey[800]),
           SizedBox(height: 20),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 20,
+            children: [
+              TextButton(
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LegalScreen(isPrivacyPolicy: true))),
+                child: Text('Privacy Policy', style: TextStyle(color: Colors.grey)),
+              ),
+              TextButton(
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LegalScreen(isPrivacyPolicy: false))),
+                child: Text('Terms of Service', style: TextStyle(color: Colors.grey)),
+              ),
+            ],
+          ),
+          SizedBox(height: 10),
           Text(
             '© 2025 The IAH Creations. All rights reserved.',
             style: TextStyle(color: Colors.grey[600]),
