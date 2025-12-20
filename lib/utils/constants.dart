@@ -1,29 +1,29 @@
+import 'package:flutter/material.dart';
+
 class AppConstants {
-  static const String appVersion = '1.0.0';
-  static const String companyName = 'The IAH Creations';
-  static const String companyEmail = 'theiahcreations@gmail.com';
-  
-  // Social Media & Links (from Linktree)
-  static const String linktree = 'https://linktr.ee/theiahcreations';
-  static const String instagram = 'https://www.instagram.com/theiahcreations/';
-  static const String linkedin = 'https://www.linkedin.com/company/the-iah-creations/';
-  static const String github = 'https://github.com/Infinity-Aggarwalharshul';
-  static const String youtube = 'https://www.youtube.com/@TheIAHCreations';
-  static const String twitter = 'https://twitter.com/theiahcreations';
-  static const String facebook = 'https://www.facebook.com/theiahcreations';
-  static const String whatsapp = 'https://wa.me/919828282828';
-  static const String telegram = 'https://t.me/theiahcreations';
-  
-  // Business Links
-  static const String website = 'https://theiahcreations.com';
-  static const String portfolio = 'https://infinity-aggarwalharshul.github.io/The-IAH-Creations-Virtual-Business-Card/';
-  static const String brochure = 'https://drive.google.com/file/d/1MtI2Y-SgU5keuF1m7Ui9DDpfJFJn3exL/view?usp=drive_link';
-  static const String orderForm = 'https://forms.gle/sTo498G6nPUpPrDQA';
-  
-  // Payment
+  static const String appName = 'The IAH Creations';
+  static const String appVersion = '5.0.0';
+  static const String businessCardUrl = 'https://infinity-aggarwalharshul.github.io/The-IAH-Creations-Virtual-Business-Card/';
+  static const String contactEmail = 'theiahcreations@gmail.com';
   static const String upiId = 'aggarwalharshul49@okicici';
   
-  // Support
-  static const String supportEmail = 'theiahcreations@gmail.com';
-  static const String supportPhone = '+91-9828282828';
+  // Colors
+  static const Color primaryColor = Color(0xFF2563EB); // Blue 600
+  static const Color secondaryColor = Color(0xFF9333EA); // Purple 600
+  static const Color backgroundColor = Color(0xFF111827); // Gray 900
+  static const Color surfaceColor = Color(0xFF1F2937); // Gray 800
+  static const Color accentColor = Color(0xFF4ADE80); // Green 400
+  
+  // Gradients
+  static const LinearGradient primaryGradient = LinearGradient(
+    colors: [primaryColor, secondaryColor],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+  
+  static const LinearGradient backgroundGradient = LinearGradient(
+    colors: [Color(0xFF111827), Color(0xFF1E1B4B), Color(0xFF312E81)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
 }

@@ -1,27 +1,44 @@
-name: iah_creations_app
-description: AI-powered web development platform that helps create production-ready websites in 24-72 hours.
-publish_to: 'none'
-version: 1.0.0+1
+name: the_iah_creations_app
+description: "The IAH Creations - AI-Powered Web Development Platform"
+publish_to: "none"
+version: 5.0.0+1
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
-  flutter: ">=3.10.0"
+  sdk: ">=3.2.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.6
-  url_launcher: ^6.2.2
-  firebase_core: ^4.3.0
+
+  # Core
+  provider: ^6.1.1
+  shared_preferences: ^2.2.2
+  url_launcher: ^6.2.4
+
+  # Firebase (Uncomment when google-services.json is ready)
+  # firebase_core: ^2.24.2
+  # firebase_auth: ^4.16.0
+  # cloud_firestore: ^4.14.0
+  # firebase_analytics: ^10.8.0
+
+  # AI
+  google_generative_ai: ^0.2.0
+
+  # UI / UX
+  google_fonts: ^6.1.0
+  flutter_animate: ^4.5.0
+  font_awesome_flutter: ^10.6.0
+  glassmorphism_ui: ^0.3.0
+
+  # Utils
+  intl: ^0.19.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^3.0.1
+  flutter_lints: ^3.0.0
 
 flutter:
   uses-material-design: true
   assets:
-    - assets/images/
-    - assets/icons/
-    - assets/fonts/
+    - assets/
